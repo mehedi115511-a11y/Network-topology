@@ -1,3 +1,7 @@
+# LinkView v5
+
+Fresh Ubuntu 24.04 x86-64 VPS: read [START-IP.md](START-IP.md) first. Run `bash start-vps.sh` for all three services. Do not run the separate domain installer on an existing installation.
+
 # LinkView 4 • RouterOS Identity ও মডেল
 
 ম্যাপে একটি MikroTik বাছুন। সরাসরি সংযোগের পাশের + বোতামে পরের স্তর খুলবে। প্রথমে স্থানীয় নাম ও মডেল দেখা যায়। REST সফল হলে Identity ও model স্বয়ংক্রিয়ভাবে দেখাবে। model না পেলে Board name আলাদাভাবে চিহ্নিত হয়। প্রতি ৫ মিনিটে আপডেট। ব্যর্থ হলে আগের reading ও Sync failed দেখাবে। 
