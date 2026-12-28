@@ -1,6 +1,6 @@
 set -eu
 cd "$DATA"
-dir=$(mktemp -d)
+dir=$(mktemp -d "$DATA/.stage.XXXXXX")
 trap 'rm -rf "$dir"' EXIT
 cd "$dir"
 cat > ask <<'ASK'
@@ -13,5 +13,6 @@ unset TOKEN
 cd code
 test -s dist/index.html && test -s dist/app.js || exit 1
 /opt/linkview/env/bin/python -m py_compile server.py sources.py
+/opt/linkview/env/bin/python -c "import cryptography.fernet,librouteros"
 git rev-parse HEAD > VERSION
 mv "$PWD" "$DATA/pending"

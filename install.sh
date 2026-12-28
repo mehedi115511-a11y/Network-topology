@@ -10,7 +10,7 @@ apt-get install -y python3-venv curl git iputils-ping openssl
 id linkview || useradd --system --home-dir /var/lib/linkview linkview
 mkdir -p /opt/linkview
 python3 -m venv /opt/linkview/env
-/opt/linkview/env/bin/pip install flask==3.1.3 gunicorn==23.0.0
+/opt/linkview/env/bin/pip install librouteros==3.4.1 cryptography flask==3.1.3 gunicorn==23.0.0
 chmod 755 /opt/linkview
 chmod -R a+rX /opt/linkview/env
 install -m755 run.sh /opt/linkview/

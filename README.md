@@ -1,3 +1,7 @@
+# LinkView 8 | [Upgrade an existing VPS](UPGRADE.md)
+
+The older install and demo notes below are for reference. New downstream devices must come from UISP.
+
 # LinkView v5
 
 Fresh Ubuntu 24.04 x86-64 VPS: read [START-IP.md](START-IP.md) first. Run `bash start-vps.sh` for all three services. Do not run the separate domain installer on an existing installation.
