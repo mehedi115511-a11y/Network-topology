@@ -1,0 +1,224 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LinkView | Master</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#12233e;font:14px Arial,sans-serif}header{background:#0c203c;color:white}main,header>div{max-width:1370px;margin:auto;padding:0 4%}header>div,.row,nav,.legend,.logo{display:flex;align-items:center;gap:16px}.row,header>div{justify-content:space-between}header>div{min-height:72px}.logo{font-size:23px;letter-spacing:-1px;gap:9px;font-weight:bold}.logo svg{width:36px}nav{margin-right:auto;margin-left:5%;gap:5px}button,input,select{font:inherit;border-radius:8px;border:1px solid #dbe3ee;background:white;color:#233856;padding:10px 13px;max-width:100%}button,select,tr[onclick]{cursor:pointer}button:hover,tr[onclick]:hover{background:#edf5ff}nav button{color:#bfcee3;background:none;border:none}nav button.on,nav button:hover{color:white;background:#233e60}header select{background:#193551;color:white;border-color:#415775}main{padding-bottom:48px}h1{font-size:27px;letter-spacing:-.7px;margin:0 0 7px}h2{font-size:17px;margin:0}small,p,.muted,th{color:#637692}p{margin:0;line-height:1.65}small{font-size:12px}.heading{margin:28px 0 21px}.demo{background:#e4ecff;color:#3158ac;padding:7px 10px;border-radius:6px;font-size:12px;font-weight:bold}.grid,.graphs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}.graphs{grid-template-columns:1.85fr 1fr}section,.card{background:white;border:1px solid #dfe6ef;border-radius:14px;padding:21px;box-shadow:0 2px 4px #15294604;min-width:0}.card{text-align:left;position:relative;overflow:hidden}.card strong{display:block;font-size:32px;margin-top:13px;color:#12233e}.card svg{position:absolute;right:7%;bottom:18px;width:36%;height:37px}.dot{display:inline-block;background:var(--c);width:9px;height:9px;border-radius:50%;margin-right:7px}.legend{font-size:13px;margin:17px 0;flex-wrap:wrap}.plot{width:100%;height:157px;display:block}.axis{display:flex;justify-content:space-between;color:#697c97;font-size:11px;margin-top:7px}.ring{width:155px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:23px auto 17px}.ring div{background:white;width:79%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;gap:4px}.ring b{font-size:28px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th,td{padding:14px 12px;border-bottom:1px solid #ecf0f6}th{font-size:12px;background:#f6f8fc;font-weight:500}td small{display:block;margin-top:5px}.tag{display:inline-block;background:color-mix(in srgb,var(--c) 10%,white);color:var(--c);padding:5px 9px;font-size:12px;border-radius:20px}.filters{display:flex;gap:8px;flex-wrap:wrap}.tools{margin-bottom:18px;flex-wrap:wrap}.foot{margin-top:15px}.bars{display:inline-flex;align-items:flex-end;gap:2px;margin-right:8px}.bars i{width:3px;border-radius:2px}dialog{width:min(440px,93%);border:none;border-radius:17px;padding:25px;color:inherit}dialog::backdrop{background:#08183177}dialog .row{margin:13px 0}label{cursor:pointer}input[type=checkbox]{width:18px;height:18px;accent-color:#2467ec}button:disabled{opacity:.45;cursor:default}
+@media(max-width:890px){.grid{grid-template-columns:1fr 1fr}.graphs{grid-template-columns:1fr}header>div{flex-wrap:wrap;padding-block:13px}nav{order:3;margin:0;width:100%}.heading{flex-wrap:wrap}.ring{margin:15px auto}.card,section{padding:15px}.filters input{width:55%}.grid{gap:10px}.card svg{width:32%}.card strong{font-size:26px}.logo{font-size:20px}nav button{padding:9px}header select{max-width:52%}.legend{gap:9px}.foot{flex-wrap:wrap}}
+</style><style>.primary,.primary:hover{background:#2061e6;color:white;border-color:#2061e6}button:hover{border-color:#8db2fc}.filters,.heading{align-items:center}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:16px}.layout section{padding:0;overflow:hidden}.rack{padding:16px;border-bottom:1px solid #e6ebf4}.site{width:100%;display:block;text-align:left;border:none;border-radius:0;padding:14px 16px;border-left:3px solid transparent}.site.active{background:#eaf2ff;border-color:#2266ee;color:#184dbb}.site small,.node small{display:block;margin-top:5px}.tree{overflow:auto;padding:22px;max-height:670px;background:radial-gradient(#d9e3f2 1px, transparent 1px) 0 0/18px 18px,#f8fbff}.branch,.entry{display:flex;align-items:center;width:max-content;position:relative}.branch{margin:auto;min-height:450px}.entry{padding:5px 0}.kids{position:relative;padding-left:38px}.kids:before,.kids>.entry:before,.kids>.entry:after{content:'';position:absolute;border-color:#92a9c8;border-style:solid;border-width:0}.kids:before{top:50%;left:0;width:19px;border-top-width:2px}.kids>.entry:before{top:50%;left:-19px;width:19px;border-top-width:2px;border-color:var(--line)}.kids>.entry:after{top:0;bottom:0;left:-19px;border-left-width:2px}.kids>.entry:first-child:after{top:50%}.kids>.entry:last-child:after{bottom:50%}.node{width:184px;padding:11px;display:flex;align-items:center;text-align:left;gap:9px;border-radius:10px;box-shadow:0 2px 5px #143e7210;font-size:13px}.node span{min-width:0}.node b,.node small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.node svg{width:29px;flex:none}.node.root{background:#122c51;color:white}.root small{color:#bdd2ef}.node em{font-size:11px;font-style:normal;display:block;color:var(--line);margin-top:4px}.root em{color:#71e4bb}.rack,.heading,nav{flex-wrap:wrap}.card{padding:15px 20px}.card strong{margin-top:5px;font-size:26px}.rack small{line-height:1.7}form label{display:grid;gap:5px;margin:12px 0}form input,form select{width:100%;min-width:0}dialog{max-height:90vh;overflow:auto;overflow-wrap:anywhere}dialog .row b{text-align:right}.assign{display:flex;align-items:center;gap:10px}.assign input{width:18px}#err{color:#b62940}.siteList{max-height:610px;overflow:auto}.mapNote{padding:12px 16px;border-top:1px solid #edf1f7;font-size:12px}#traffic{margin-bottom:15px}.node:focus{outline:3px solid #7faaff}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.siteList{display:flex;overflow:auto}.site{min-width:178px}.tree{padding:12px}nav{margin:0}.layout aside{min-width:0}header>div{flex-wrap:wrap;padding-block:10px}}
+@media(max-width:600px){.branch{margin:0;min-height:0}.entry,.branch{display:block}.kids{padding-left:22px}.kids:before{display:none}.kids>.entry:before{top:42px;left:-12px;width:12px}.kids>.entry:after,.kids>.entry:first-child:after{top:0;left:-12px}.kids>.entry:last-child:after{bottom:calc(100% - 42px)}.node{width:214px}nav button{font-size:12px;padding:8px 5px}.card{padding:12px}.tree{max-height:570px}.heading{margin:18px 0}.filters select{max-width:100%}}
+body{font:13px "Segoe UI",Tahoma,Arial,sans-serif;background:#d9dee3;color:#182838}
+header{background:linear-gradient(#395c7c,#244866);border-bottom:1px solid #102e4b}
+header>div,main{max-width:none;padding:0 9px}
+header>div{min-height:40px}.logo{font-size:16px;letter-spacing:0}.logo svg{width:25px}
+nav{margin-left:12px;gap:1px}nav button,nav button.on{border-radius:0;border:0;padding:11px 13px;color:white}nav button.on{background:#143450;box-shadow:inset 0 -3px #70c9fa}
+button,input,select,.card,section,dialog,.demo,.tag{border-radius:2px;box-shadow:none}
+button,input,select{padding:5px 9px;border:1px solid #9daab6}
+button{background:linear-gradient(#fff,#e2e7ec)}button.primary{background:#306591;border-color:#244962}
+.heading{margin:7px 0;background:#f5f7f9;border:1px solid #9aaaba;padding:6px 9px}
+h1,h2{font-size:14px;letter-spacing:0;margin:0}.heading p{font-size:12px;color:#566679}.filters{gap:5px}
+.grid{gap:0;margin-bottom:7px}.card{padding:6px 10px;background:#f7f9fb;border-color:#acb8c4}.card strong{font-size:14px;display:inline;margin-left:10px}
+.layout{gap:7px;grid-template-columns:210px minmax(0,1fr)}
+section{border-color:#97a6b5;padding:9px}.rack{background:linear-gradient(#f5f8fb,#dae2eb);padding:7px;border-bottom:1px solid #a4b3c4}
+.site{background:white;padding:8px;border-bottom:1px solid #dee4ea}.site.active{background:#cce4fa;border-left-color:#256698}.site small{margin:2px 0 0 17px}
+.tree{min-height:calc(100vh - 290px);background:radial-gradient(#d4dbe2 .8px,transparent 1px) 0 0/16px 16px,#fafcfe}
+.node{background:#fff;border:1px solid #8d9eae;border-radius:3px;box-shadow:1px 2px 2px #1a38531c;padding:7px;border-left:4px solid var(--line)}.node.root{background:#294c6d}.node em,.node small{margin-top:2px}
+th,td{padding:6px 8px;border:1px solid #d1dae2}th{background:linear-gradient(#fafafa,#e0e6eb);color:#22374c}tbody tr:nth-child(odd){background:#f4f7fa}
+dialog{padding:14px;border:1px solid #587088}dialog>.row:first-child{background:#305676;color:white;margin:-14px -14px 12px;padding:6px 10px}
+footer{background:#edf1f4;border:1px inset #bcc6d0;margin:7px 0;padding:4px 8px;color:#38516b;font-size:12px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}nav{margin:0}nav button,nav button.on{padding:7px}.card{padding:6px}.tree{min-height:0}}
+:root{--ink:#162d42;--accent:#006e77;--edge:#d4e0e6}
+*{min-width:0;overflow-wrap:anywhere}
+body{background:#f1f5f7;color:var(--ink);font:14px/1.4 "Segoe UI",system-ui,sans-serif}
+header{background:#102d3b;border:none}header>div,main{max-width:1450px;margin:auto;padding:0 clamp(12px,3vw,48px)}
+header>div{min-height:62px}.logo{font-size:20px;letter-spacing:-.6px}nav button,nav button.on{font-size:13px;padding:10px 14px;border-radius:6px;box-shadow:none}
+nav button.on,nav button:hover{background:#24515d;color:#a3f4e7}
+.heading{border:0;background:none;margin:22px 0 18px;padding:0}h1{font-size:23px;letter-spacing:-.7px}h2{font-size:16px}
+button,select,input,section,dialog,.card,.node{border:1px solid var(--edge);border-radius:9px;background:white;padding:9px 12px}
+button.primary{background:#006c73;border-color:#006c73}button:hover{border-color:#42a3aa}
+.grid{gap:10px;margin-bottom:14px}.card{display:flex;align-items:center;justify-content:flex-start;color:#4f6377;font-size:13px}.card strong{margin-left:auto;font-size:22px}
+.layout{grid-template-columns:minmax(205px,23%) minmax(0,1fr);gap:14px}
+.rack{background:white;padding:14px;border-color:var(--edge)}
+.siteList,.tree,.scroll{max-height:none;overflow:visible}.siteList{display:grid;padding:7px;gap:4px}.site{border:0;padding:11px;min-width:0}.site.active{color:#006066;background:#dcf3f1}
+.site small{margin-left:16px}.tree{padding:16px;background-color:#f6fafb}.branch,.entry,.kids{display:block;width:100%;min-height:0}.entry{padding:4px 0}.node{width:100%;max-width:none;box-shadow:0 1px 2px #1232;border-left:4px solid var(--line);padding:9px 12px}
+.node span{display:flex;align-items:center;flex:1;gap:12px;flex-wrap:wrap}.node b,.node small{white-space:normal;text-overflow:clip;overflow:visible;margin:0}.node em{margin:0 0 0 auto;font-size:12px}
+.node.root{background:#173e50}.kids{padding-left:24px}.kids:before{display:none}.kids>.entry:before{top:26px;left:-13px;width:13px}.kids>.entry:after,.kids>.entry:first-child:after{top:0;left:-13px}.kids>.entry:last-child:after{bottom:calc(100% - 26px)}.kids .kids .kids .kids{padding-left:0}.kids .kids .kids .kids .entry:before,.kids .kids .kids .kids .entry:after{display:none}
+footer{background:none;border:0}.pins{display:flex;flex-wrap:wrap;gap:6px}.pins button{margin-bottom:12px;color:#80550b;background:#fff9e9;border-color:#f0dfbd}
+.row,header>div,.filters{flex-wrap:wrap}td,th{white-space:normal;border:0;border-bottom:1px solid var(--edge);padding:10px 6px}table{table-layout:fixed}th{background:#eff5f6}dialog{padding:17px}dialog>.row:first-child{margin:-17px -17px 12px;padding:11px 17px;background:#173e50}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.siteList{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}header>div{padding-block:10px;gap:8px}nav{width:100%;display:flex;flex-wrap:wrap}
+table,tbody,tr,td{display:block;width:100%}tr:first-child{display:none}tr{padding:8px;border:1px solid var(--edge);border-radius:9px;margin-bottom:10px}td{display:flex;justify-content:flex-end;align-items:center;gap:7px;text-align:right;flex-wrap:wrap;padding:7px}td:before{content:attr(data-key);margin-right:auto;color:#60788a;font-size:12px}td:last-child{border:0}td:last-child button:only-child{width:100%}}
+@media(max-width:640px){nav button,nav button.on{padding:8px;font-size:12px}.heading{margin:14px 0;gap:10px}.grid{grid-template-columns:1fr 1fr;gap:6px}.card{padding:8px;font-size:12px}.card strong{font-size:18px}.siteList{grid-template-columns:1fr 1fr}.site{padding:7px;font-size:13px}.site small{font-size:11px;margin-left:0}.tree{padding:8px}.kids{padding-left:14px}.kids>.entry:before{left:-8px;width:8px}.kids>.entry:after,.kids>.entry:first-child:after{left:-8px}.node{padding:8px}.node span{display:grid;grid-template-columns:1fr auto;gap:2px}.node small{grid-row:2;grid-column:1/-1}.node em{font-size:10px}.node svg{width:23px}.filters input{width:100%}.row{gap:8px}input,select{font-size:16px}.demo{display:none}}
+.workspace{padding:0;max-width:1040px;margin:0 auto}.pick,.focus,.unit,.unitName{display:flex;align-items:center;gap:14px}.pick{padding:14px;flex-wrap:wrap}.pick label{font-weight:600}.pick select{flex:1;font-weight:600}.focus{background:#15394a;color:white;border:0;width:100%;text-align:left;padding:18px 22px;border-radius:0;gap:30px}.focus svg{color:#77e7db}.focus b{display:block;font-size:17px}.focus small,.focus span:last-child{color:#b9dae4}.focus span:last-child{margin-left:auto}.summary{padding:7px 20px;color:#4e6775;background:#eef6f8;font-size:12px}.workspace .rack{padding:15px 18px;border:0}.workspace .rack small{margin-right:auto}.lines{padding:0 18px 20px}.line{position:relative}.unit{border-top:1px solid #e3ebef;padding:9px 0}.unitName{border:0;text-align:left;flex:1;padding:5px}.unitName svg{color:#08777c;flex-shrink:0}.unitName small{display:block}.state,.fold{font-size:12px}.fold{background:#edf7f7;color:#00686e;border:0}.fold strong{color:#b43344;margin-left:6px}.lower{margin-left:17px;border-left:2px solid #bad4d9;padding-left:20px}.lower>.line:before{content:'';position:absolute;top:30px;left:-20px;width:18px;border-top:2px solid #bad4d9}.lower .lower .lower{margin-left:0;padding-left:6px}.lower .lower .lower>.line:before{display:none}
+@media(max-width:650px){.pick{padding:10px;gap:6px}.pick select{order:3;flex-basis:100%;width:100%}.pick button{margin-left:auto}.focus{display:grid;grid-template-columns:1fr auto;gap:8px;padding:13px}.focus svg{display:none}.focus b{font-size:15px}.focus span:last-child{grid-column:1/-1;margin:0}.summary{padding:7px 12px}.lines{padding:0 10px 12px}.unit{display:grid;grid-template-columns:1fr auto;gap:4px}.unitName{gap:7px}.fold{grid-column:1/-1;justify-self:start;margin-left:33px;padding:7px}.lower{padding-left:11px;margin-left:9px}.lower>.line:before{left:-11px;width:10px}.workspace .rack{padding:10px}.workspace .rack small{order:3;width:100%}}
+</style>
+<header><div><div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#4ce1ff" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="16" r="3" fill="#4ce1ff"/><path d="M13 23a10 10 0 0 1 0-14M27 9a10 10 0 0 1 0 14M8 28A17 17 0 0 1 8 4M32 4a17 17 0 0 1 0 24M14 37l6-19 6 19M17 31h6"/></svg>LinkView</div><nav id="nav"></nav></div></header>
+<main id="app"></main><dialog id="info"></dialog>
+<script>
+const $=id=>document.getElementById(id),areas='Mirpur Uttara Dhanmondi Banani Gulshan Mohammadpur Badda Savar Jatrabari Khilgaon'.split(' '),names=['All devices','Online','Pending','Offline'],colors=['#2765ef','#07976f','#c67605','#dc4056'],rights=areas.map(()=>[true,true]),pad=n=>String(n).padStart(2,'0'),user=n=>'Reseller '+pad(n),dot=c=>'<i class="dot" style="--c:'+c+'"></i>'
+let tab=0,page=0,statusId=0,query='',period=24,r,scope,permission
+function tag(d){return '<span class="tag" style="--c:'+colors[displayStatus(d)]+'">'+dot(colors[displayStatus(d)])+names[d.s]+'</span>'}
+const types=['MikroTik','Radio link','Access point','Router'],icons=['M3 8h26v15H3z M7 13h3m3 0h3m3 0h3M7 18h18','M5 5l20 20Q2 29 5 5M14 15l8-8m-2 0h3v3M12 23l-3 6h12','M3 12Q16 0 29 12M7 17Q16 8 25 17M11 22Q16 16 21 22M15 26h2','M3 16h26v9H3zM6 16V5m20 11V5M8 21h2m4 0h2']
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let selected=0,kind=-1,zoom=1
+let version=0,gateway='',checked=0,account='',ready=false,devices=[],users=[],client=false,links={},rev=0;function options(){}
+const children=n=>scope.filter(d=>d.parent===n),find=n=>scope.find(d=>d.n===n),groups=()=>scope.filter(d=>!d.type),byGroup=g=>scope.filter(d=>d.g===g&&d.type),displayStatus=d=>d.s||2
+function go(t){tab=t;page=statusId=0;query='';kind=-1;draw()}
+function draw(){
+r=client?1:0;scope=devices.filter(d=>!r||users[r-1].groups.includes(d.g));permission=[false,false]
+if(!find(selected))selected=groups()[0]?.n||0
+if(r&&tab===2)tab=0
+$('nav').innerHTML=['Network map','Devices','User access'].map((x,i)=>i===2&&r?'':`<button class="${tab===i?'on':''}" onclick="go(${i})">${x}</button>`).join('')
+$('nav').innerHTML+=(r?'':'<button onclick="inbox()">Sources</button><button onclick="settings()">Admin tools</button>')+'<button onclick="logout()">Logout</button>';let count=[scope.length,...[1,2,3].map(s=>scope.filter(d=>displayStatus(d)===s).length)]
+let head=`<div class="row heading"><div><h1>${['Network topology','Device inventory','User access'][tab]}</h1><p>${r?esc(users[r-1].name):'Super Admin'} · ${groups().length} MikroTik · ${scope.length-groups().length} downstream devices</p></div><div class="filters"><span class="demo">MONITOR</span>${r?'':tab===2?'<button class="primary" onclick="assign(-1)">+ Add user</button>':'<button onclick="add(0)">+ MikroTik</button><button class="primary" onclick="add(1)">+ Add device</button>'}</div></div>`
+let cards=`<div class="grid">${names.map((x,i)=>`<button class="card" onclick="filterCard(${i})">${dot(colors[i])}${x}<strong>${count[i]}</strong></button>`).join('')}</div>`
+$('app').innerHTML=head+pins()+(tab===2?access():cards+(tab===1?inventory():selected?map():'<section>এই ইউজারকে কোনো MikroTik দেওয়া হয়নি।</section>'))
+if(tab===1)list();labels()
+$('app').insertAdjacentHTML('beforeend','<footer>LinkView &nbsp; | &nbsp; Last check &nbsp; | &nbsp; '+(checked?new Date(checked*1000).toLocaleTimeString():'Pending')+'</footer>')
+
+}
+function endpoint(d){return d.ip+(d.port?':'+d.port:'')}
+function pinned(d){return localStorage.getItem('lvpin:'+account+':'+d.n+':'+d.name)==='1'}
+function pin(id){let d=find(id);localStorage.setItem('lvpin:'+account+':'+d.n+':'+d.name,pinned(d)?'0':'1');$('info').close();draw()}
+function pins(){return '<div class="pins">'+scope.filter(pinned).map(d=>'<button onclick="detail('+d.n+')">★ '+esc(d.name)+'</button>').join('')+'</div>'}
+let expanded=new Set()
+const identity=d=>d.router?.identity||d.name, hardware=d=>d.router?.hardware||d.model
+function toggle(n){if(expanded.has(n))expanded.delete(n);else expanded.add(n);draw()}
+function node(d){
+let s=displayStatus(d),kids=children(d.n),open=expanded.has(d.n)
+let below=kids.slice()
+for(let x of below)below.push(...children(x.n))
+let off=below.filter(x=>x.s===3).length
+return `<div class="line"><div class="unit"><button class="unitName" onclick="detail(${d.n})"><svg viewBox="0 0 32 32" width="26" fill="none" stroke="currentColor" stroke-width="2"><path d="${icons[d.type]}"/></svg><span><b>${esc(d.name)}</b><small>${types[d.type]} · ${esc(d.ip)}</small></span></button><span class="state">${dot(colors[s])}${names[s]}</span>${kids.length?'<button class="fold" aria-expanded="'+open+'" onclick="toggle('+d.n+')">'+(open?'− Hide':'+ '+kids.length+' connected')+(off?' <strong>'+off+' offline</strong>':'')+'</button>':''}</div>${open?'<div class="lower">'+kids.map(node).join('')+'</div>':''}</div>`
+}
+function map(){
+let d=find(selected),all=byGroup(d.g),direct=children(d.n),off=all.filter(x=>x.s===3).length
+return `<section class="workspace"><div class="pick"><label for="mt">MikroTik · ${groups().length}</label><select id="mt" onchange="choose(+this.value)">${groups().map(x=>'<option value="'+x.n+'" '+(x.n===selected?'selected':'')+'>'+esc(identity(x))+' · '+esc(hardware(x))+' · '+names[displayStatus(x)]+'</option>').join('')}</select><button onclick="branchList()">Device list</button></div>
+<button class="focus" onclick="detail(${d.n})"><svg width="42" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.6" fill="none"><path d="${icons[0]}"/></svg><span><small>${d.router?.identity?'RouterOS Identity':'Local name'}</small><b>${esc(identity(d))}</b></span><span><small>${d.router?.hardware?(d.router.board?'Board name':'Model'):'Local model'}</small><b>${esc(hardware(d))}</b></span><span>${dot(colors[displayStatus(d)])}${names[displayStatus(d)]}</span></button>
+<div class="summary">${d.router?.stale?'Sync failed · ':''}${d.router?.seen?'Last sync '+new Date(d.router.seen*1000).toLocaleTimeString():d.router?.demo?'Demo data':'RouterOS data unavailable'} · ${esc(endpoint(d))}</div>
+<div class="row rack"><b>Direct connections (${direct.length})</b><small>${all.length} downstream · ${off} offline</small><button onclick="expandAll()">${expanded.size?'Collapse all':'Expand all'}</button></div>
+<div class="lines">${direct.map(node).join('')||'No connections yet'}</div></section>`
+}
+function expandAll(){expanded=expanded.size?new Set():new Set(byGroup(find(selected).g).map(x=>x.n));draw()}
+function choose(n){selected=n;expanded.clear();draw()}
+let group=-1
+function inventory(){group=-1;return `<section><div class="filters tools"><input placeholder="Name, IP or model" oninput="query=this.value;page=0;list()"><select id="group" onchange="group=+this.value;page=0;list()"><option value="-1">All MikroTik</option>${groups().map(d=>`<option value="${d.g}">${esc(d.name)}</option>`).join('')}</select><select onchange="kind=+this.value;page=0;list()"><option value="-1">All types</option>${types.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select><select id="filter" onchange="statusId=+this.value;page=0;list()">${names.map((t,i)=>`<option value="${i}">${t}</option>`).join('')}</select></div><div id="items"></div></section>`}
+function filterCard(i){go(1);statusId=i;$('filter').value=i;list()}
+function branchList(){let g=find(selected).g;go(1);group=g;$('group').value=g;list()}
+function labels(){document.querySelectorAll('table').forEach(t=>{let h=[...t.querySelectorAll('th')];t.querySelectorAll('tr').forEach(row=>row.querySelectorAll('td').forEach((c,i)=>c.dataset.key=h[i]?.textContent||''))})}
+function list(){
+let a=scope.filter(d=>(group<0||d.g===group)&&(kind<0||kind===d.type)&&(!statusId||displayStatus(d)===statusId)&&[d.name,d.ip,d.model,identity(d),hardware(d)].join(' ').toLowerCase().includes(query.trim().toLowerCase())),start=page*10
+$('items').innerHTML=`<div class="scroll"><table><tr><th>Device</th><th>Type</th><th>MikroTik</th><th>Connected to</th><th>State</th><th>Source status</th>${permission[1]?'<th>↓ / ↑ Mbps</th>':''}<th></th></tr>${a.slice(start,start+10).map(d=>`<tr onclick="detail(${d.n})"><td><b>${esc(identity(d))}</b><small>${esc(endpoint(d))}</small></td><td>${types[d.type]}</td><td>${esc(identity(groups().find(x=>x.g===d.g)))}</td><td>${esc(find(d.parent)?.name||'—')}</td><td>${tag({...d,s:displayStatus(d)})}</td><td>${esc(feed(d))}</td>${permission[1]?'<td>'+rate(d)+'</td>':''}<td><button>›</button></td></tr>`).join('')}</table></div><div class="row foot"><p>${a.length?start+1+'–'+Math.min(start+10,a.length)+' of '+a.length:'কোনো ডিভাইস পাওয়া যায়নি'}</p><div><button ${page?'':'disabled'} onclick="page--;list()">Previous</button> <button ${start+10>=a.length?'disabled':''} onclick="page++;list()">Next</button></div></div>`;labels()}
+function rate(d){return ['down','up'].map(k=>d.type?d[k]:byGroup(d.g).reduce((a,v)=>a+v[k],0)).join(' / ')}
+
+function modal(title,html){$('info').innerHTML=`<div class="row"><h2>${esc(title)}</h2><button onclick="$('info').close()">Close ×</button></div>${html}`;if(!$('info').open)$('info').showModal()}
+async function checkNow(n,btn){
+btn.disabled=true
+try{
+const x=await api('probe',{n})
+if(btn.isConnected)btn.textContent=x.busy?'Busy · retry':(names[x.status]||'Unknown')+' · '+new Date(x.at*1000).toLocaleTimeString()+(x.cached?' · cached':'')
+}finally{btn.disabled=false}
+}
+function detail(n){
+let d=find(n);if(!d)return
+let path=[],p=d;while(p){path.unshift(p.name);p=find(p.parent)}
+let root=groups().find(x=>x.g===d.g)
+modal(d.name,'<button onclick="pin('+n+')">'+(pinned(d)?'★ Unpin':'☆ Pin device')+'</button> '+tag({...d,s:displayStatus(d)})+`<p class="foot">${esc(path.join(' → '))}</p>`+[['Type',types[d.type]],['Source status',feed(d)],['Identity',d.router?.identity||'—'],[d.router?.board?'Board name':'Model',hardware(d)],['Endpoint',endpoint(d)],['Direct devices',children(n).length],...(!d.type?[['Downstream',byGroup(d.g).length],]:[]),...(permission[0]&&d.signal?[['Signal',d.s===3?'—':d.signal+' dBm']]:[]),...(permission[1]?[['↓ / ↑ Mbps',rate(d)]]:[]),...(!r?[['Users',users.filter(u=>u.groups.includes(d.g)).map(u=>u.name).join(', ')||'Admin only']]:[])].map(([k,v])=>`<div class="row"><p>${k}</p><b>${esc(v)}</b></div>`).join('')+`<div class="filters"><button class="primary" onclick="checkNow(${n},this)">Check now</button><button onclick="$('info').close();selected=${root.n};go(0)">Network map</button>${r?'':'<button class="primary" onclick="add(1,'+n+')">+ Connect device</button><button onclick="editNode('+n+')">Properties</button><button onclick="removeDevice('+n+')">Delete</button>'}</div><p class="foot">${d.port?'Forwarded TCP service':'Reachability'}</p>`)}
+function access(){return `<section><p>এক বা একাধিক MikroTik নির্বাচন করুন। তার নিচের সব ডিভাইস ও ভবিষ্যতে যোগ করা ডিভাইসও ওই ইউজার দেখতে পাবেন।</p><div class="scroll foot"><table><tr><th>User</th><th>MikroTik</th><th>Downstream</th><th>Alerts</th><th></th></tr>${users.map((u,i)=>`<tr><td><b>${esc(u.name)}</b></td><td>${groups().filter(d=>u.groups.includes(d.g)).map(d=>esc(d.name)).join('<br>')||'—'}</td><td>${scope.filter(d=>d.type&&u.groups.includes(d.g)).length}</td><td>${[u.phone?'WhatsApp':''].filter(Boolean).join(' · ')||'Off'}</td><td><button onclick="assign(${i})">Edit access</button> <button onclick="removeUser(${i})">Remove</button></td></tr>`).join('')}</table></div></section>`}
+function assign(i){if(r)return;let u=users[i]||{name:'',groups:[],perm:[true,true]}
+modal(i<0?'Add user':'Edit access',`<form onsubmit="event.preventDefault();applyAccess(${i})"><label>User name<input id="uname" maxlength="30" value="${esc(u.name)}" required></label><b>MikroTik access</b>${groups().map(d=>`<label class="assign"><input type="checkbox" id="g${d.g}" ${u.groups.includes(d.g)?'checked':''}>${esc(d.name)} · ${byGroup(d.g).length} devices</label>`).join('')}<label>New password (12+ characters)<input type="password" id="pw" minlength="12" ${i<0?"required":""}></label><label>WhatsApp alerts (country code, digits only)<input id="phone" value="${esc(u.phone||'')}"></label><p id="err"></p><button class="primary">Save access</button></form>`)}
+function applyAccess(i){
+if(r)return
+let name=$('uname').value.trim()
+if(!name||['admin','super admin',...users.filter((u,j)=>i!==j).map(u=>u.name.toLowerCase())].includes(name.toLowerCase()))return $('err').textContent='অন্য নাম দিন।'
+users[i<0?users.length:i]={name,groups:groups().filter(d=>$('g'+d.g).checked).map(d=>d.g),password:$('pw').value,phone:$('phone').value}
+options();finish()}
+async function finish(){await save();$('info').close();go(tab)}
+function add(t,n=selected){
+if(r)return
+if(t&&!groups().length)return alert('Add MikroTik first')
+modal(t?'Connect device':'Add MikroTik',`<form onsubmit="event.preventDefault();createDevice(${t})">${t?`<label>Device type<select id="dtype"><option value="2">Access point</option><option value="3">Router</option><option value="1">Radio link</option></select></label><label>Connected to<select id="parentId">${groups().map(v=>`<optgroup label="${esc(v.name)}">${[v,...byGroup(v.g)].map(d=>`<option value="${d.n}" ${d.n===n?'selected':''}>${esc(d.name)} · ${esc(endpoint(d))}</option>`).join('')}</optgroup>`).join('')}</select></label>`:''}<label>Device name<input id="dname" placeholder="${t?'Office AP':'Savar Core'}" maxlength="32" required></label><label>Brand / model<input id="model" placeholder="${t?'Any brand':'MikroTik CCR2004'}" maxlength="48"></label><label>Management IPv4 or central VPN IP<input id="ip" placeholder="10.20.1.80" required value="${t?'':esc(gateway)}"></label>${t?'':'<label>External TCP port · blank for direct ping<input type="number" min="1" max="65535" id="port"></label>'}<p>${t?'মূল MikroTik-এর ইউজাররা এটি দেখতে পাবেন।':'যোগ করার পর User access থেকে ইউজার নির্বাচন করুন।'}</p><p id="err"></p><button class="primary">Add to map</button></form>`)}
+function createDevice(t){
+if(r)return
+let name=$('dname').value.trim(),ip=$('ip').value.trim(),type=t?+$('dtype').value:0,parent=t?+$('parentId').value:0,g=t?find(parent).g:Math.max(-1,...groups().map(d=>d.g))+1,n=Math.max(0,...devices.map(d=>d.n))+1,s=0
+if(!name||ip.split('.').length!==4||ip.split('.').some(k=>!/^([1-9][0-9]{0,2}|0)$/.test(k)||+k>255))return $('err').textContent='নাম ও সঠিক IPv4 দিন।'
+if(devices.some(d=>d.g===g&&d.ip===ip||d.name.toLowerCase()===name.toLowerCase()))return $('err').textContent='এই নাম বা একই নেটওয়ার্কে এই IP আগে থেকেই আছে।'
+let port=t?0:+$('port').value
+if(port&&ip!==gateway)return $('err').textContent='Set VPN_GATEWAY on the VPS to match this IP'
+if(port&&devices.some(d=>d.port===port&&d.ip===ip))return $('err').textContent='External port already assigned'
+devices.push({name,n,ip,port,g,type,parent,s,model:$('model').value.trim()||types[type],signal:null})
+selected=t?groups().find(d=>d.g===g).n:n;tab=0;finish()
+document.querySelector('[onclick="detail('+n+')"]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+async function api(path,q={}){
+let res=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-LinkView':'1'},body:JSON.stringify(q)})
+if(!res.ok){if(res.status!==401||path==='login')alert('Request failed: '+res.status+' · Check credentials, fields or reload');throw Error(res.status)}
+return res.json()}
+async function load(){let a=await api('state');version=a.version;gateway=a.gateway||'';checked=a.checked;account=a.client?a.users[0].name:'admin';devices=a.devices;users=a.users;client=!!a.client;ready=a.waReady;links=a.links||{};rev=a.rev;go(0)}
+async function save(){try{await api('save',{devices,users,links,rev});location.reload()}catch(e){location.reload();throw e}}
+function removeDevice(n){if(children(n).length)return alert('Remove downstream devices first');if(!confirm('Delete '+find(n).name+'?'))return
+if(!find(n).type)for(let u of users)u.groups=u.groups.filter(x=>x!==find(n).g)
+devices=devices.filter(x=>x.n!==n);save()}
+function removeUser(i){if(confirm('Remove this login and alerts?')){users.splice(i,1);save()}}
+function settings(){alert('Offline preview · Do not enter passwords or tokens.');
+modal('Admin tools',`<p>WhatsApp Cloud · ${ready?'Configured':'Setup required'}</p><form onsubmit="event.preventDefault();links={UISP:$('UISP').value,Zabbix:$('Zabbix').value};save()">
+${['UISP','Zabbix'].map(k=>`<label>${k} ${links[k]?'<a target="_blank" rel="noopener" href="'+esc(links[k])+'">Open ↗</a>':''}<input type="url" id="${k}" placeholder="https://" value="${esc(links[k]||'')}"></label>`).join('')}<button>Save links</button></form><button onclick="credentials()">API tokens & WhatsApp…</button><hr><h2>Git Safe Update</h2><form onsubmit="event.preventDefault();upgrade()"><label>Installed GitHub repository<input id="repo" required type="url"></label><label>Read-only token (private repo)<input type="password" autocomplete="off" id="pat"></label><label>Admin password<input type="password" id="adminpw" required></label><button class="primary">Backup & update master</button></form>`)}
+async function upgrade(){if(!confirm('Deploy trusted main branch?'))return;let q={repo:$('repo').value,token:$('pat').value,password:$('adminpw').value};$('pat').value=$('adminpw').value='';await api('update',q);alert('Staged. Reload after 30 seconds and verify the service log.')}
+async function logout(){await api('logout');location.reload()}
+function login(){ $('app').innerHTML=`<section style="max-width:390px;margin:10vh auto"><h1>LinkView Master</h1><form onsubmit="event.preventDefault();signIn()"><label>Username<input id="who" required></label><label>Password<input type="password" required id="password"></label><button class="primary">Sign in</button></form></section>`}
+async function signIn(){await api('login',{name:$('who').value,password:$('password').value});await load()}
+function feed(d){return (d.feeds||[]).map(f=>(f.id.startsWith('U')?'UISP ':'Zabbix ')+f.status+(Number.isFinite(f.signal)?' · '+f.signal+' dBm':'')).join(' / ')||'—'}
+let records=[]
+async function inbox(){
+let data=await api('sources')
+records=[]
+modal('Device sources',`<div class="row"><small>Read-only sync · cached</small><button onclick="inbox()">Refresh</button></div>`+['UISP','Zabbix'].map(k=>{
+let v=data[k.toUpperCase()]||{}
+return `<div class="row"><b>${k}</b>${links[k]?'<a target="_blank" rel="noopener" href="'+esc(links[k])+'">Open ↗</a>':''}</div><p>${esc(v.error||(v.time?new Date(v.time*1000).toLocaleString():'Waiting for sync'))}</p>`+(v.error?'':(v.records||[]).map(x=>{
+let i=records.push(x)-1,d=devices.find(a=>a.sources?.includes(x.id))
+return `<div class="row"><span>${esc(x.name)}<br><small>${esc(x.ip)} · ${esc(x.status)}</small></span>${d?'<button onclick="detail('+d.n+')">Mapped</button>':'<button onclick="attach('+i+')">Map…</button>'}</div>`}).join(''))
+}).join(''))}
+function choices(a,id){return a.map(d=>`<option value="${d.n}" ${d.n===id?'selected':''}>${esc(d.name)} · ${esc(endpoint(d))}</option>`).join('')}
+function attach(i){
+let x=records[i]
+modal('Map · '+x.name,`<form onsubmit="event.preventDefault();importNode(${i})"><label>Existing device<select id="existing"><option value="0">Create a new device</option>${choices(devices)}</select></label><p>একই ডিভাইস দুই সিস্টেমে থাকলে উপরের তালিকা থেকে মিলিয়ে নিন। নতুন হলে নিচের তথ্য দিন।</p><label>Type<select id="itype">${types.map((t,j)=>`<option value="${j}" ${x.type===j?'selected':''}>${t}</option>`).join('')}</select></label><label>Parent (except MikroTik)<select id="up"><option value="0">Select parent</option>${choices(devices,devices.find(d=>d.ip===x.parent)?.n)}</select></label><label>Routable IP<input id="addr" value="${esc(x.ip)}"></label><button class="primary">Apply</button></form>`)}
+function importNode(i){
+let x=records[i],d=find(+$('existing').value)
+if(!d){
+let type=+$('itype').value,p=type?find(+$('up').value):null,ip=$('addr').value.trim()
+if(type&&!p)return alert('Select parent')
+if(!ip||devices.some(d=>d.ip===ip))return alert('Use a unique address or choose an existing device')
+d={n:Math.max(0,...devices.map(a=>a.n))+1,parent:p?.n||0,g:p?p.g:Math.max(-1,...groups().map(a=>a.g))+1,name:String(x.name),type,model:x.model,ip,s:0}
+devices.push(d)}
+d.sources=[...(d.sources||[]),x.id];save()}
+function editNode(n){
+let d=find(n),exclude=new Set([n])
+for(let a of devices)if(exclude.has(a.parent))exclude.add(a.n)
+modal('Properties',`<form onsubmit="event.preventDefault();editSave(${n})"><label>Name<input id="rename" required value="${esc(d.name)}"></label><label>IP<input id="newip" required value="${esc(d.ip)}"></label>${d.type?'':'<label>External TCP port<input type="number" min="1" max="65535" id="port" value="'+(d.port||'')+'"></label>'}${d.type?'<label>Parent<select id="parent">'+choices(devices.filter(x=>!exclude.has(x.n)),d.parent)+'</select></label>':''}${(d.sources||[]).map((x,i)=>`<label class="assign"><input id="src${i}" checked type="checkbox">${esc(x)}</label>`).join('')}<button>Apply</button></form>`)}
+function editSave(n){
+let d=find(n),p=d.type?find(+$('parent').value):null
+if(p&&p.g!==d.g&&!confirm('Move entire branch and change client access?'))return
+if(!d.type)d.port=+$('port').value;d.name=$('rename').value.trim();d.ip=$('newip').value.trim();d.sources=(d.sources||[]).filter((_,i)=>$('src'+i).checked)
+if(p){let moved=new Set([n]);d.parent=p.n;for(let x of devices)if(moved.has(x.parent))moved.add(x.n)
+devices=[...devices.filter(a=>!moved.has(a.n)),...devices.filter(a=>moved.has(a.n)).map(a=>({...a,g:p.g}))]}
+save()}
+const fields=['UISP_TOKEN','ZABBIX_TOKEN','WA_ID','WA_TOKEN','WA_TEMPLATE','WA_LANG','WA_VERSION']
+function credentials(){
+modal('API tokens / WhatsApp','<p>Blank fields keep current values. API hosts are fixed on the VPS.</p><form onsubmit="event.preventDefault();setKeys()">'+fields.map(k=>'<label>'+k+'<input autocomplete="off" type="'+(k.endsWith('TOKEN')?'password':'text')+'" id="'+k+'"></label>').join('')+'<label>Admin password<input required type="password" id="reauth"></label><button>Apply</button></form>')}
+async function setKeys(){
+let q={password:$('reauth').value}
+for(let k of fields)q[k]=$(k).value.trim()
+await api('keys',q);location.reload()}
+let sample={gateway:'192.0.2.1',checked:Date.now()/1000,links:{},rev:0,users:[{name:'Mirpur NOC',groups:[0,1],phone:''}],devices:[]}
+for(let g=0;g<5;g++){
+let area=['Mirpur','Uttara','Savar','Gulshan','Badda'][g]
+for(let j=0;j<9;j++){
+let type=[0,1,2,2,1,3,2,3,2][j],n=g*10+j+1
+sample.devices.push({n,g,name:area+' '+['Core','Link A','AP-01','AP-02','Link B','Router B','AP-03','East','AP-04'][j],ip:'10.20.'+(g+1)+'.'+(j+1),type,parent:j?g*10+[0,1,2,2,1,5,6,1,8][j]:0,s:j===3?3:1,model:['CCR2004','PowerBeam','EAP225','Archer'][type],feeds:type===1?[{id:'U',signal:-55-j,status:'active'}]:[{id:'Z',status:j===3?'unavailable':'available'}]})
+}}
+for(let d of sample.devices)if(!d.type){d.ip=sample.gateway;d.port=21001+d.g;d.router={demo:true,identity:d.name.replace(' Core','-GW-01'),hardware:['CCR2004-16G-2S+','RB5009UG+S+','hEX S','CCR1009','RB4011'][d.g]}}
+api=async function(path,q){
+if(path==='probe')return {status:find(q.n).s,at:Date.now()/1000};if(path==='state')return sample
+if(path==='save'){Object.assign(sample,q);for(let u of sample.users)delete u.password;localStorage.setItem('lv4-demo',JSON.stringify(sample));return {}}
+if(path==='sources')return {UISP:{time:Date.now()/1000,records:[{id:'U:7',name:'South radio',model:'LiteBeam',type:1,ip:'10.20.1.22',status:'active'}]}}
+alert('Offline preview only');throw Error('Preview')}
+try{sample=JSON.parse(localStorage.getItem('lv4-demo'))||sample}catch{}
+document.querySelector('.logo').append(' / OFFLINE DEMO')
+load()
+</script></html>

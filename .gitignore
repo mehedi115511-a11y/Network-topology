@@ -1,0 +1,8 @@
+__pycache__/
+*.db
+.env
+*.env
+credentials.json
+routers.json
+*.key
+*.pem

@@ -1,0 +1,34 @@
+name: linkview-zabbix
+services:
+  pg:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: &db
+      POSTGRES_USER: zabbix
+      POSTGRES_DB: zabbix
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zabbix"]
+      interval: 10s
+      retries: 15
+      timeout: 5s
+  server:
+    image: zabbix/zabbix-server-pgsql:alpine-7.0-latest
+    restart: unless-stopped
+    depends_on:
+      pg: {condition: service_healthy}
+    environment: &zbx
+      <<: *db
+      DB_SERVER_HOST: pg
+  web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
+    restart: unless-stopped
+    depends_on: [server]
+    environment:
+      <<: *zbx
+      ZBX_SERVER_HOST: server
+      PHP_TZ: Asia/Dhaka
+    ports: ["127.0.0.1:8791:8080"]
+volumes:
+  pgdata:
